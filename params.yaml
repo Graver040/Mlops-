@@ -1,0 +1,9 @@
+data:
+  train: data/raw/train.csv
+  later: data/raw/later.csv
+  holdout: data/raw/holdout_features.csv
+  target: rent_rs
+output:
+  findings: reports/findings.yaml
+  champion_model: models/model.joblib
+  holdout_predictions: predictions/holdout_predictions.csv
