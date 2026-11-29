@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: mp265-pg-rent-api
+  labels:
+    app: mp265-pg-rent-api
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: mp265-pg-rent-api
+  template:
+    metadata:
+      labels:
+        app: mp265-pg-rent-api
+    spec:
+      containers:
+        - name: api
+          image: mp265-pg-rent-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8000
+          env:
+            - name: PYTHONPATH
+              value: "/service/src"
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 5
+            periodSeconds: 10
+          livenessProbe:
+            httpGet:
+              path: /health
+              port: 8000
+            initialDelaySeconds: 10
+            periodSeconds: 20
+          resources:
+            requests:
+              cpu: "100m"
+              memory: "256Mi"
+            limits:
+              cpu: "500m"
+              memory: "512Mi"
