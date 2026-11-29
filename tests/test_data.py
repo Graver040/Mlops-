@@ -1,6 +1,6 @@
 import pandas as pd
 
-from shubhangi.data import audit_and_clean
+from mp265.data import audit_and_clean
 
 
 def test_cleaning_corrects_target_and_keeps_raw_input():
