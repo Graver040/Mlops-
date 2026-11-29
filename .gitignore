@@ -1,18 +1,9 @@
-<<<<<<< HEAD
 .venv/
 __pycache__/
-.pytest_cache/
-*.py[cod]
-/data/raw/train.csv
-/data/raw/later.csv
-=======
-@'
-.venv/
-__pycache__/
-*.py[cod]
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+*.py[cod]
+/data/raw/train.csv
+/data/raw/later.csv
 mlruns/
-'@ | Out-File -Encoding utf8 .gitignore
->>>>>>> 67cf8216bbe794aa9fdfd540d73e2504c9356576
